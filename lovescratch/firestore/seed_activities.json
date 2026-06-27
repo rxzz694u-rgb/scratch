@@ -1,0 +1,173 @@
+[
+  {
+    "title": "Hold hands during a walk",
+    "description": "Take a 15-minute walk together, hand in hand, no phones.",
+    "category": "romance",
+    "difficulty": "easy",
+    "estimatedMinutes": 15,
+    "rewardPoints": 10,
+    "isActive": true
+  },
+  {
+    "title": "Watch a movie together",
+    "description": "Pick a film neither of you has seen and watch it cuddled up.",
+    "category": "romance",
+    "difficulty": "easy",
+    "estimatedMinutes": 90,
+    "rewardPoints": 15,
+    "isActive": true
+  },
+  {
+    "title": "Slow dance",
+    "description": "Put on one song and slow dance in the living room.",
+    "category": "romance",
+    "difficulty": "easy",
+    "estimatedMinutes": 5,
+    "rewardPoints": 10,
+    "isActive": true
+  },
+  {
+    "title": "Write one compliment",
+    "description": "Write your partner a heartfelt compliment and hand it to them.",
+    "category": "romance",
+    "difficulty": "easy",
+    "estimatedMinutes": 5,
+    "rewardPoints": 10,
+    "isActive": true
+  },
+  {
+    "title": "Cook together",
+    "description": "Make a meal together from scratch, no recipes allowed.",
+    "category": "romance",
+    "difficulty": "medium",
+    "estimatedMinutes": 45,
+    "rewardPoints": 20,
+    "isActive": true
+  },
+  {
+    "title": "Surprise your partner",
+    "description": "Plan one small surprise for your partner today.",
+    "category": "romance",
+    "difficulty": "medium",
+    "estimatedMinutes": 20,
+    "rewardPoints": 20,
+    "isActive": true
+  },
+  {
+    "title": "Watch the sunset",
+    "description": "Find a spot to watch the sunset together tonight.",
+    "category": "romance",
+    "difficulty": "easy",
+    "estimatedMinutes": 20,
+    "rewardPoints": 15,
+    "isActive": true
+  },
+  {
+    "title": "Share your favorite memory",
+    "description": "Tell your partner about your favorite memory of them.",
+    "category": "romance",
+    "difficulty": "easy",
+    "estimatedMinutes": 10,
+    "rewardPoints": 10,
+    "isActive": true
+  },
+  {
+    "title": "60-second hug",
+    "description": "Hug each other for a full uninterrupted minute.",
+    "category": "affection",
+    "difficulty": "easy",
+    "estimatedMinutes": 1,
+    "rewardPoints": 10,
+    "isActive": true
+  },
+  {
+    "title": "Shoulder massage",
+    "description": "Give your partner a relaxing five-minute shoulder massage.",
+    "category": "affection",
+    "difficulty": "easy",
+    "estimatedMinutes": 5,
+    "rewardPoints": 10,
+    "isActive": true
+  },
+  {
+    "title": "Five-minute cuddle",
+    "description": "No phones, just five uninterrupted minutes of cuddling.",
+    "category": "affection",
+    "difficulty": "easy",
+    "estimatedMinutes": 5,
+    "rewardPoints": 10,
+    "isActive": true
+  },
+  {
+    "title": "Eye contact challenge",
+    "description": "Sit facing each other and hold eye contact for 60 seconds.",
+    "category": "affection",
+    "difficulty": "medium",
+    "estimatedMinutes": 1,
+    "rewardPoints": 15,
+    "isActive": true
+  },
+  {
+    "title": "Romantic conversation",
+    "description": "Ask each other: 'What made you fall for me?'",
+    "category": "affection",
+    "difficulty": "easy",
+    "estimatedMinutes": 10,
+    "rewardPoints": 10,
+    "isActive": true
+  },
+  {
+    "title": "Indoor picnic",
+    "description": "Set up a blanket on the living room floor and have a picnic.",
+    "category": "dateNight",
+    "difficulty": "medium",
+    "estimatedMinutes": 40,
+    "rewardPoints": 20,
+    "isActive": true
+  },
+  {
+    "title": "Candlelight dinner",
+    "description": "Turn off the lights, light candles, and have dinner together.",
+    "category": "dateNight",
+    "difficulty": "medium",
+    "estimatedMinutes": 45,
+    "rewardPoints": 20,
+    "isActive": true
+  },
+  {
+    "title": "Ice cream date",
+    "description": "Go get ice cream together, just the two of you.",
+    "category": "dateNight",
+    "difficulty": "easy",
+    "estimatedMinutes": 30,
+    "rewardPoints": 15,
+    "isActive": true
+  },
+  {
+    "title": "Stargazing",
+    "description": "Find a dark spot and look at the stars together tonight.",
+    "category": "dateNight",
+    "difficulty": "easy",
+    "estimatedMinutes": 30,
+    "rewardPoints": 15,
+    "isActive": true
+  },
+  {
+    "title": "Game night",
+    "description": "Play a board game or card game together — winner picks dessert.",
+    "category": "dateNight",
+    "difficulty": "easy",
+    "estimatedMinutes": 45,
+    "rewardPoints": 15,
+    "isActive": true
+  },
+  {
+    "title": "Mystery surprise challenge",
+    "description": "A random romantic challenge — could be from any category!",
+    "category": "surprise",
+    "difficulty": "medium",
+    "estimatedMinutes": 15,
+    "rewardPoints": 25,
+    "isActive": true
+  }
+]

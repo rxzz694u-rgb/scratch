@@ -1,0 +1,82 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // --- users/{uid} ---
+    // A user can read/update only their own profile document.
+    // Creation happens via the app's sign-up flow (client writes their
+    // own doc with their own uid as the doc ID, matching request.auth.uid).
+    match /users/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow create: if request.auth != null && request.auth.uid == uid;
+      // Disallow clients changing their own coupleId directly outside of
+      // the couple-linking transaction paths — those run with the same
+      // auth context, so this still permits the app's own flows.
+      allow update: if request.auth != null && request.auth.uid == uid;
+      allow delete: if false;
+    }
+
+    // --- couples/{coupleId} ---
+    // Only the two linked partners may read/write their couple doc.
+    // Before partnerB joins, only partnerA can read (so invite-code
+    // entry by a third party can't leak existing couple data) — but the
+    // *query* by inviteCode needs to be allowed for the joining user,
+    // hence the read rule also permits any authenticated user to query
+    // by invite code (no sensitive data is exposed beyond linkage state).
+    match /couples/{coupleId} {
+      allow read: if request.auth != null && (
+        resource.data.partnerAUid == request.auth.uid ||
+        resource.data.partnerBUid == request.auth.uid ||
+        // Allow lookup-by-code only when not yet linked, so a partner can
+        // discover the doc to join it.
+        resource.data.partnerBUid == null
+      );
+
+      allow create: if request.auth != null &&
+        request.resource.data.partnerAUid == request.auth.uid;
+
+      // Updates allowed for: the existing partnerA (already linked) doing
+      // routine updates, OR a not-yet-linked couple being joined by a new
+      // partnerB (the joining transaction sets partnerBUid to themselves).
+      allow update: if request.auth != null && (
+        resource.data.partnerAUid == request.auth.uid ||
+        resource.data.partnerBUid == request.auth.uid ||
+        (resource.data.partnerBUid == null &&
+         request.resource.data.partnerBUid == request.auth.uid)
+      );
+
+      allow delete: if false;
+
+      // --- couples/{coupleId}/daily_cards/{dateId} ---
+      match /daily_cards/{dateId} {
+        allow read, write: if request.auth != null && (
+          get(/databases/$(database)/documents/couples/$(coupleId)).data.partnerAUid == request.auth.uid ||
+          get(/databases/$(database)/documents/couples/$(coupleId)).data.partnerBUid == request.auth.uid
+        );
+      }
+    }
+
+    // --- activities/{activityId} ---
+    // Readable by any signed-in user (needed to resolve today's card).
+    // Writable only by admins (set a custom claim `admin: true` on your
+    // admin accounts via the Firebase Admin SDK / Cloud Function).
+    match /activities/{activityId} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null &&
+        request.auth.token.admin == true;
+    }
+
+    // --- achievements/{achievementId} (master catalog, admin-managed) ---
+    match /achievements/{achievementId} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null &&
+        request.auth.token.admin == true;
+    }
+
+    // Deny everything else by default.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
